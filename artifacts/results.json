@@ -1,0 +1,1222 @@
+{
+  "data": {
+    "rows_raw": 26872,
+    "rows_after_dropna": 26872,
+    "duplicates_removed": 2858,
+    "rows_final": 24014,
+    "n_intents": 27,
+    "n_categories": 11,
+    "words_mean": 8.73,
+    "words_p95": 13.0,
+    "intent_min_count": 433,
+    "intent_max_count": 997,
+    "split_sizes": {
+      "train": 16809,
+      "test": 3603,
+      "val": 3602
+    }
+  },
+  "baseline_tuning_val_macro_f1": {
+    "1.0": 0.9868,
+    "10.0": 0.9928,
+    "30.0": 0.9919
+  },
+  "neural_training": {
+    "seconds": 3.8,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.7522,
+        "val_macro_f1": 0.9487
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.141,
+        "val_macro_f1": 0.991
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.039,
+        "val_macro_f1": 0.9953
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0189,
+        "val_macro_f1": 0.9968
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0115,
+        "val_macro_f1": 0.998
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.008,
+        "val_macro_f1": 0.9977
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0048,
+        "val_macro_f1": 0.9977
+      }
+    ]
+  },
+  "models": {
+    "baseline_tfidf_lr": {
+      "accuracy": 0.9931,
+      "macro_f1": 0.9925,
+      "macro_f1_95ci": [
+        0.9896,
+        0.9953
+      ],
+      "accuracy_95ci": [
+        0.9906,
+        0.9956
+      ],
+      "ece": 0.0291,
+      "calibration_bins": [
+        {
+          "bin": "0.0-0.1",
+          "n": 1,
+          "avg_confidence": 0.0701,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 3,
+          "avg_confidence": 0.1736,
+          "accuracy": 0.3333
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 7,
+          "avg_confidence": 0.2617,
+          "accuracy": 0.7143
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 10,
+          "avg_confidence": 0.3638,
+          "accuracy": 0.6
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 14,
+          "avg_confidence": 0.4583,
+          "accuracy": 0.7857
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 23,
+          "avg_confidence": 0.5649,
+          "accuracy": 0.7826
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 24,
+          "avg_confidence": 0.6461,
+          "accuracy": 0.75
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 49,
+          "avg_confidence": 0.7555,
+          "accuracy": 0.9796
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 163,
+          "avg_confidence": 0.8576,
+          "accuracy": 0.9939
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 3309,
+          "avg_confidence": 0.9838,
+          "accuracy": 1.0
+        }
+      ],
+      "latency_ms_per_ticket": 0.281,
+      "accuracy_by_flag": [
+        {
+          "flag": "B",
+          "n": 3603,
+          "accuracy": 0.9931
+        },
+        {
+          "flag": "C",
+          "n": 390,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "E",
+          "n": 278,
+          "accuracy": 0.9928
+        },
+        {
+          "flag": "I",
+          "n": 1093,
+          "accuracy": 0.9954
+        },
+        {
+          "flag": "K",
+          "n": 183,
+          "accuracy": 0.9945
+        },
+        {
+          "flag": "L",
+          "n": 3314,
+          "accuracy": 0.994
+        },
+        {
+          "flag": "M",
+          "n": 670,
+          "accuracy": 0.9896
+        },
+        {
+          "flag": "N",
+          "n": 69,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "P",
+          "n": 208,
+          "accuracy": 0.9952
+        },
+        {
+          "flag": "Q",
+          "n": 1229,
+          "accuracy": 0.991
+        },
+        {
+          "flag": "W",
+          "n": 194,
+          "accuracy": 0.9948
+        },
+        {
+          "flag": "Z",
+          "n": 712,
+          "accuracy": 0.9677
+        }
+      ]
+    },
+    "neural_fasttext": {
+      "accuracy": 0.9975,
+      "macro_f1": 0.9975,
+      "macro_f1_95ci": [
+        0.9958,
+        0.9989
+      ],
+      "accuracy_95ci": [
+        0.9958,
+        0.9989
+      ],
+      "ece": 0.005,
+      "calibration_bins": [
+        {
+          "bin": "0.2-0.3",
+          "n": 1,
+          "avg_confidence": 0.2969,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 2,
+          "avg_confidence": 0.3605,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 1,
+          "avg_confidence": 0.4587,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 8,
+          "avg_confidence": 0.5475,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 10,
+          "avg_confidence": 0.6436,
+          "accuracy": 0.9
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 13,
+          "avg_confidence": 0.7624,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 14,
+          "avg_confidence": 0.8663,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 3554,
+          "avg_confidence": 0.9971,
+          "accuracy": 0.9997
+        }
+      ],
+      "latency_ms_per_ticket": 0.069,
+      "accuracy_by_flag": [
+        {
+          "flag": "B",
+          "n": 3603,
+          "accuracy": 0.9975
+        },
+        {
+          "flag": "C",
+          "n": 390,
+          "accuracy": 0.9974
+        },
+        {
+          "flag": "E",
+          "n": 278,
+          "accuracy": 0.9964
+        },
+        {
+          "flag": "I",
+          "n": 1093,
+          "accuracy": 0.9963
+        },
+        {
+          "flag": "K",
+          "n": 183,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "L",
+          "n": 3314,
+          "accuracy": 0.9976
+        },
+        {
+          "flag": "M",
+          "n": 670,
+          "accuracy": 0.9985
+        },
+        {
+          "flag": "N",
+          "n": 69,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "P",
+          "n": 208,
+          "accuracy": 0.9904
+        },
+        {
+          "flag": "Q",
+          "n": 1229,
+          "accuracy": 0.9967
+        },
+        {
+          "flag": "W",
+          "n": 194,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "Z",
+          "n": 712,
+          "accuracy": 0.993
+        }
+      ]
+    },
+    "ensemble": {
+      "accuracy": 0.9981,
+      "macro_f1": 0.9981,
+      "macro_f1_95ci": [
+        0.9966,
+        0.9994
+      ],
+      "accuracy_95ci": [
+        0.9967,
+        0.9994
+      ],
+      "ece": 0.0205,
+      "calibration_bins": [
+        {
+          "bin": "0.3-0.4",
+          "n": 3,
+          "avg_confidence": 0.3462,
+          "accuracy": 0.3333
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 9,
+          "avg_confidence": 0.4685,
+          "accuracy": 0.6667
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 13,
+          "avg_confidence": 0.5566,
+          "accuracy": 0.8462
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 28,
+          "avg_confidence": 0.6443,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 33,
+          "avg_confidence": 0.7577,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 76,
+          "avg_confidence": 0.8629,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 3441,
+          "avg_confidence": 0.9884,
+          "accuracy": 1.0
+        }
+      ],
+      "latency_ms_per_ticket": 0.35,
+      "accuracy_by_flag": [
+        {
+          "flag": "B",
+          "n": 3603,
+          "accuracy": 0.9981
+        },
+        {
+          "flag": "C",
+          "n": 390,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "E",
+          "n": 278,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "I",
+          "n": 1093,
+          "accuracy": 0.9991
+        },
+        {
+          "flag": "K",
+          "n": 183,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "L",
+          "n": 3314,
+          "accuracy": 0.9985
+        },
+        {
+          "flag": "M",
+          "n": 670,
+          "accuracy": 0.997
+        },
+        {
+          "flag": "N",
+          "n": 69,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "P",
+          "n": 208,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "Q",
+          "n": 1229,
+          "accuracy": 0.9967
+        },
+        {
+          "flag": "W",
+          "n": 194,
+          "accuracy": 1.0
+        },
+        {
+          "flag": "Z",
+          "n": 712,
+          "accuracy": 0.993
+        }
+      ]
+    }
+  },
+  "mcnemar_baseline_vs_neural": {
+    "a_right_b_wrong": 5,
+    "a_wrong_b_right": 21,
+    "p_value": 0.002493917942047119
+  },
+  "mcnemar_baseline_vs_ensemble": {
+    "a_right_b_wrong": 0,
+    "a_wrong_b_right": 18,
+    "p_value": 7.62939453125e-06
+  },
+  "per_intent_f1_baseline": {
+    "cancel_order": 0.9612,
+    "change_order": 0.9766,
+    "change_shipping_address": 0.9965,
+    "check_cancellation_fee": 1.0,
+    "check_invoice": 0.9855,
+    "check_payment_methods": 0.9966,
+    "check_refund_policy": 1.0,
+    "complaint": 0.9967,
+    "contact_customer_service": 0.9966,
+    "contact_human_agent": 0.9932,
+    "create_account": 0.9877,
+    "delete_account": 0.9884,
+    "delivery_options": 1.0,
+    "delivery_period": 1.0,
+    "edit_account": 1.0,
+    "get_invoice": 0.9848,
+    "get_refund": 0.9926,
+    "newsletter_subscription": 1.0,
+    "payment_issue": 0.9835,
+    "place_order": 0.9833,
+    "recover_password": 1.0,
+    "registration_problems": 0.9864,
+    "review": 1.0,
+    "set_up_shipping_address": 1.0,
+    "switch_account": 0.9957,
+    "track_order": 0.9915,
+    "track_refund": 1.0
+  },
+  "retrieval": {
+    "n_queries": 2000,
+    "kb_size": 16809,
+    "top1_intent_match_plain_bm25": 0.9625,
+    "top1_intent_match_with_intent_filter": 0.997,
+    "ms_per_query": 3.668
+  },
+  "stress_test": [
+    {
+      "typo_rate": 0.0,
+      "baseline_tfidf_lr": 0.9931,
+      "neural_fasttext": 0.9975,
+      "ensemble": 0.9981
+    },
+    {
+      "typo_rate": 0.1,
+      "baseline_tfidf_lr": 0.9764,
+      "neural_fasttext": 0.9911,
+      "ensemble": 0.9928
+    },
+    {
+      "typo_rate": 0.2,
+      "baseline_tfidf_lr": 0.9498,
+      "neural_fasttext": 0.9831,
+      "ensemble": 0.9836
+    },
+    {
+      "typo_rate": 0.3,
+      "baseline_tfidf_lr": 0.9184,
+      "neural_fasttext": 0.9759,
+      "ensemble": 0.975
+    }
+  ],
+  "router": {
+    "primary_model": "baseline_tfidf_lr",
+    "human_review_cost": 0.2,
+    "router_typo_rate": 0.3,
+    "threshold_tuned_on_val": 0.65,
+    "test_clean": {
+      "always_auto": {
+        "automation_rate": 1.0,
+        "wrong_auto_replies_per_1000": 6.94,
+        "final_accuracy": 0.9931,
+        "avg_reward": 0.9931
+      },
+      "always_human": {
+        "automation_rate": 0.0,
+        "wrong_auto_replies_per_1000": 0.0,
+        "final_accuracy": 1.0,
+        "avg_reward": 0.8
+      },
+      "threshold_rule": {
+        "automation_rate": 0.9808,
+        "wrong_auto_replies_per_1000": 1.94,
+        "final_accuracy": 0.9981,
+        "avg_reward": 0.9942
+      },
+      "epsilon_greedy": {
+        "automation_rate": 0.9772,
+        "wrong_auto_replies_per_1000": 0.56,
+        "final_accuracy": 0.9994,
+        "avg_reward": 0.9949
+      },
+      "thompson_sampling": {
+        "automation_rate": 0.9772,
+        "wrong_auto_replies_per_1000": 0.56,
+        "final_accuracy": 0.9994,
+        "avg_reward": 0.9949
+      },
+      "oracle_upper_bound": {
+        "automation_rate": 0.9931,
+        "wrong_auto_replies_per_1000": 0.0,
+        "final_accuracy": 1.0,
+        "avg_reward": 0.9986
+      }
+    },
+    "test_messy": {
+      "always_auto": {
+        "automation_rate": 1.0,
+        "wrong_auto_replies_per_1000": 71.61,
+        "final_accuracy": 0.9284,
+        "avg_reward": 0.9284
+      },
+      "always_human": {
+        "automation_rate": 0.0,
+        "wrong_auto_replies_per_1000": 0.0,
+        "final_accuracy": 1.0,
+        "avg_reward": 0.8
+      },
+      "threshold_rule": {
+        "automation_rate": 0.8193,
+        "wrong_auto_replies_per_1000": 11.93,
+        "final_accuracy": 0.9881,
+        "avg_reward": 0.9519
+      },
+      "epsilon_greedy": {
+        "automation_rate": 0.7957,
+        "wrong_auto_replies_per_1000": 9.44,
+        "final_accuracy": 0.9906,
+        "avg_reward": 0.9497
+      },
+      "thompson_sampling": {
+        "automation_rate": 0.7957,
+        "wrong_auto_replies_per_1000": 9.44,
+        "final_accuracy": 0.9906,
+        "avg_reward": 0.9497
+      },
+      "oracle_upper_bound": {
+        "automation_rate": 0.9284,
+        "wrong_auto_replies_per_1000": 0.0,
+        "final_accuracy": 1.0,
+        "avg_reward": 0.9857
+      }
+    },
+    "online_learning_on_val": {
+      "thompson": {
+        "human_rate": 0.0812,
+        "avg_reward": 0.9713
+      },
+      "epsilon_greedy": {
+        "human_rate": 0.1169,
+        "avg_reward": 0.9622
+      }
+    },
+    "learning_curve_thompson": [
+      {
+        "step": 200,
+        "avg_reward": 0.931
+      },
+      {
+        "step": 400,
+        "avg_reward": 0.952
+      },
+      {
+        "step": 600,
+        "avg_reward": 0.9607
+      },
+      {
+        "step": 800,
+        "avg_reward": 0.9645
+      },
+      {
+        "step": 1000,
+        "avg_reward": 0.9662
+      },
+      {
+        "step": 1200,
+        "avg_reward": 0.9682
+      },
+      {
+        "step": 1400,
+        "avg_reward": 0.97
+      },
+      {
+        "step": 1600,
+        "avg_reward": 0.9679
+      },
+      {
+        "step": 1800,
+        "avg_reward": 0.9683
+      },
+      {
+        "step": 2000,
+        "avg_reward": 0.9697
+      },
+      {
+        "step": 2200,
+        "avg_reward": 0.9695
+      },
+      {
+        "step": 2400,
+        "avg_reward": 0.9702
+      },
+      {
+        "step": 2600,
+        "avg_reward": 0.9707
+      },
+      {
+        "step": 2800,
+        "avg_reward": 0.9712
+      },
+      {
+        "step": 3000,
+        "avg_reward": 0.9718
+      },
+      {
+        "step": 3200,
+        "avg_reward": 0.9714
+      },
+      {
+        "step": 3400,
+        "avg_reward": 0.9708
+      },
+      {
+        "step": 3600,
+        "avg_reward": 0.9706
+      },
+      {
+        "step": 3800,
+        "avg_reward": 0.971
+      },
+      {
+        "step": 4000,
+        "avg_reward": 0.9711
+      },
+      {
+        "step": 4200,
+        "avg_reward": 0.9711
+      },
+      {
+        "step": 4400,
+        "avg_reward": 0.9709
+      },
+      {
+        "step": 4600,
+        "avg_reward": 0.9704
+      },
+      {
+        "step": 4800,
+        "avg_reward": 0.9705
+      },
+      {
+        "step": 5000,
+        "avg_reward": 0.9709
+      },
+      {
+        "step": 5200,
+        "avg_reward": 0.9708
+      },
+      {
+        "step": 5400,
+        "avg_reward": 0.9709
+      },
+      {
+        "step": 5600,
+        "avg_reward": 0.9708
+      },
+      {
+        "step": 5800,
+        "avg_reward": 0.9709
+      },
+      {
+        "step": 6000,
+        "avg_reward": 0.9707
+      },
+      {
+        "step": 6200,
+        "avg_reward": 0.9711
+      },
+      {
+        "step": 6400,
+        "avg_reward": 0.9711
+      },
+      {
+        "step": 6600,
+        "avg_reward": 0.9712
+      },
+      {
+        "step": 6800,
+        "avg_reward": 0.9711
+      },
+      {
+        "step": 7000,
+        "avg_reward": 0.9713
+      },
+      {
+        "step": 7200,
+        "avg_reward": 0.9713
+      },
+      {
+        "step": 7204,
+        "avg_reward": 0.9713
+      }
+    ],
+    "learned_policy": [
+      {
+        "confidence_bucket": "<0.50",
+        "est_auto_accuracy": 0.3571,
+        "tickets_seen_auto": 12,
+        "tickets_seen_human": 402,
+        "decision": "human"
+      },
+      {
+        "confidence_bucket": "0.50-0.70",
+        "est_auto_accuracy": 0.775,
+        "tickets_seen_auto": 198,
+        "tickets_seen_human": 174,
+        "decision": "human"
+      },
+      {
+        "confidence_bucket": "0.70-0.85",
+        "est_auto_accuracy": 0.9473,
+        "tickets_seen_auto": 472,
+        "tickets_seen_human": 4,
+        "decision": "auto"
+      },
+      {
+        "confidence_bucket": "0.85-0.95",
+        "est_auto_accuracy": 0.9874,
+        "tickets_seen_auto": 953,
+        "tickets_seen_human": 2,
+        "decision": "auto"
+      },
+      {
+        "confidence_bucket": ">=0.95",
+        "est_auto_accuracy": 0.9992,
+        "tickets_seen_auto": 4984,
+        "tickets_seen_human": 3,
+        "decision": "auto"
+      }
+    ],
+    "drift_demo": [
+      {
+        "tickets_seen": 400,
+        "phase": "clean",
+        "human_rate": 0.015,
+        "wrong_auto_per_1000": 5.0
+      },
+      {
+        "tickets_seen": 800,
+        "phase": "clean",
+        "human_rate": 0.0075,
+        "wrong_auto_per_1000": 0.0
+      },
+      {
+        "tickets_seen": 1200,
+        "phase": "clean",
+        "human_rate": 0.0025,
+        "wrong_auto_per_1000": 2.5
+      },
+      {
+        "tickets_seen": 1600,
+        "phase": "clean",
+        "human_rate": 0.0025,
+        "wrong_auto_per_1000": 5.0
+      },
+      {
+        "tickets_seen": 2000,
+        "phase": "clean",
+        "human_rate": 0.0025,
+        "wrong_auto_per_1000": 15.0
+      },
+      {
+        "tickets_seen": 2400,
+        "phase": "clean",
+        "human_rate": 0.0125,
+        "wrong_auto_per_1000": 5.0
+      },
+      {
+        "tickets_seen": 2800,
+        "phase": "clean",
+        "human_rate": 0.0075,
+        "wrong_auto_per_1000": 5.0
+      },
+      {
+        "tickets_seen": 3200,
+        "phase": "clean",
+        "human_rate": 0.0025,
+        "wrong_auto_per_1000": 2.5
+      },
+      {
+        "tickets_seen": 3600,
+        "phase": "clean",
+        "human_rate": 0.005,
+        "wrong_auto_per_1000": 5.0
+      },
+      {
+        "tickets_seen": 4000,
+        "phase": "clean",
+        "human_rate": 0.035,
+        "wrong_auto_per_1000": 50.0
+      },
+      {
+        "tickets_seen": 4400,
+        "phase": "messy",
+        "human_rate": 0.15,
+        "wrong_auto_per_1000": 22.5
+      },
+      {
+        "tickets_seen": 4800,
+        "phase": "messy",
+        "human_rate": 0.135,
+        "wrong_auto_per_1000": 37.5
+      },
+      {
+        "tickets_seen": 5200,
+        "phase": "messy",
+        "human_rate": 0.1275,
+        "wrong_auto_per_1000": 12.5
+      },
+      {
+        "tickets_seen": 5600,
+        "phase": "messy",
+        "human_rate": 0.185,
+        "wrong_auto_per_1000": 20.0
+      },
+      {
+        "tickets_seen": 6000,
+        "phase": "messy",
+        "human_rate": 0.2075,
+        "wrong_auto_per_1000": 7.5
+      },
+      {
+        "tickets_seen": 6400,
+        "phase": "messy",
+        "human_rate": 0.1925,
+        "wrong_auto_per_1000": 12.5
+      },
+      {
+        "tickets_seen": 6800,
+        "phase": "messy",
+        "human_rate": 0.21,
+        "wrong_auto_per_1000": 10.0
+      },
+      {
+        "tickets_seen": 7200,
+        "phase": "messy",
+        "human_rate": 0.1475,
+        "wrong_auto_per_1000": 17.5
+      },
+      {
+        "tickets_seen": 7204,
+        "phase": "messy",
+        "human_rate": 0.25,
+        "wrong_auto_per_1000": 0.0
+      }
+    ],
+    "confidence_share_test_clean": {
+      "<0.50": 0.0097,
+      "0.50-0.70": 0.013,
+      "0.70-0.85": 0.0316,
+      "0.85-0.95": 0.0988,
+      ">=0.95": 0.8468
+    },
+    "confidence_share_test_messy": {
+      "<0.50": 0.1094,
+      "0.50-0.70": 0.0949,
+      "0.70-0.85": 0.0994,
+      "0.85-0.95": 0.1682,
+      ">=0.95": 0.5282
+    }
+  },
+  "handwritten": {
+    "n": 54,
+    "by_model": {
+      "baseline_tfidf_lr": {
+        "accuracy": 0.8704,
+        "accuracy_95ci": [
+          0.7778,
+          0.963
+        ],
+        "mean_conf_when_wrong": 0.5185
+      },
+      "neural_fasttext": {
+        "accuracy": 0.6667,
+        "accuracy_95ci": [
+          0.537,
+          0.7778
+        ],
+        "mean_conf_when_wrong": 0.6512
+      },
+      "ensemble": {
+        "accuracy": 0.7407,
+        "accuracy_95ci": [
+          0.6296,
+          0.8519
+        ],
+        "mean_conf_when_wrong": 0.4661
+      }
+    },
+    "primary_model": "baseline_tfidf_lr",
+    "router": {
+      "automation_rate": 0.5185,
+      "wrong_auto_replies_per_1000": 18.52,
+      "final_accuracy": 0.9815,
+      "avg_reward": 0.8852
+    },
+    "wrong_predictions_caught_by_router": 6,
+    "wrong_predictions_total": 7,
+    "mean_confidence_right": 0.7044,
+    "mean_confidence_wrong": 0.5185,
+    "errors": [
+      {
+        "text": "I ordered the wrong size, can I swap it before it ships?",
+        "true": "change_order",
+        "predicted": "change_shipping_address",
+        "confidence": 0.273,
+        "router": "human"
+      },
+      {
+        "text": "how many days do I have to ask for my money back?",
+        "true": "check_refund_policy",
+        "predicted": "get_refund",
+        "confidence": 0.975,
+        "router": "auto"
+      },
+      {
+        "text": "I want to sign up and make a new account",
+        "true": "create_account",
+        "predicted": "registration_problems",
+        "confidence": 0.597,
+        "router": "human"
+      },
+      {
+        "text": "how do i register on your site",
+        "true": "create_account",
+        "predicted": "edit_account",
+        "confidence": 0.362,
+        "router": "human"
+      },
+      {
+        "text": "how long does delivery take to Chennai",
+        "true": "delivery_period",
+        "predicted": "check_refund_policy",
+        "confidence": 0.45,
+        "router": "human"
+      },
+      {
+        "text": "I need a GST invoice for order 7781",
+        "true": "get_invoice",
+        "predicted": "check_invoice",
+        "confidence": 0.527,
+        "router": "human"
+      },
+      {
+        "text": "can you track my package for me",
+        "true": "track_order",
+        "predicted": "track_refund",
+        "confidence": 0.445,
+        "router": "human"
+      }
+    ]
+  },
+  "sql": {
+    "tickets_per_category": [
+      {
+        "category": "ACCOUNT",
+        "n_tickets": 5123,
+        "pct": 21.3
+      },
+      {
+        "category": "ORDER",
+        "n_tickets": 3061,
+        "pct": 12.7
+      },
+      {
+        "category": "REFUND",
+        "n_tickets": 2576,
+        "pct": 10.7
+      },
+      {
+        "category": "FEEDBACK",
+        "n_tickets": 1990,
+        "pct": 8.3
+      },
+      {
+        "category": "PAYMENT",
+        "n_tickets": 1986,
+        "pct": 8.3
+      },
+      {
+        "category": "CONTACT",
+        "n_tickets": 1966,
+        "pct": 8.2
+      },
+      {
+        "category": "SHIPPING",
+        "n_tickets": 1951,
+        "pct": 8.1
+      },
+      {
+        "category": "INVOICE",
+        "n_tickets": 1801,
+        "pct": 7.5
+      },
+      {
+        "category": "DELIVERY",
+        "n_tickets": 1627,
+        "pct": 6.8
+      },
+      {
+        "category": "SUBSCRIPTION",
+        "n_tickets": 992,
+        "pct": 4.1
+      },
+      {
+        "category": "CANCEL",
+        "n_tickets": 941,
+        "pct": 3.9
+      }
+    ],
+    "split_sizes": [
+      {
+        "split": "test",
+        "n_tickets": 3603
+      },
+      {
+        "split": "train",
+        "n_tickets": 16809
+      },
+      {
+        "split": "val",
+        "n_tickets": 3602
+      }
+    ],
+    "accuracy_by_model": [
+      {
+        "model": "ensemble",
+        "n": 3603,
+        "accuracy": 0.9981
+      },
+      {
+        "model": "neural_fasttext",
+        "n": 3603,
+        "accuracy": 0.9975
+      },
+      {
+        "model": "baseline_tfidf_lr",
+        "n": 3603,
+        "accuracy": 0.9931
+      }
+    ],
+    "hardest_intents": [
+      {
+        "intent": "cancel_order",
+        "n_test": 65,
+        "n_wrong": 3,
+        "accuracy": 0.9538
+      },
+      {
+        "intent": "registration_problems",
+        "n_test": 149,
+        "n_wrong": 4,
+        "accuracy": 0.9732
+      },
+      {
+        "intent": "change_order",
+        "n_test": 128,
+        "n_wrong": 3,
+        "accuracy": 0.9766
+      },
+      {
+        "intent": "get_invoice",
+        "n_test": 133,
+        "n_wrong": 3,
+        "accuracy": 0.9774
+      },
+      {
+        "intent": "create_account",
+        "n_test": 122,
+        "n_wrong": 2,
+        "accuracy": 0.9836
+      },
+      {
+        "intent": "place_order",
+        "n_test": 149,
+        "n_wrong": 2,
+        "accuracy": 0.9866
+      },
+      {
+        "intent": "switch_account",
+        "n_test": 116,
+        "n_wrong": 1,
+        "accuracy": 0.9914
+      },
+      {
+        "intent": "track_order",
+        "n_test": 117,
+        "n_wrong": 1,
+        "accuracy": 0.9915
+      }
+    ],
+    "top_confusions": [
+      {
+        "true_intent": "registration_problems",
+        "predicted_intent": "payment_issue",
+        "n": 4
+      },
+      {
+        "true_intent": "get_invoice",
+        "predicted_intent": "check_invoice",
+        "n": 3
+      },
+      {
+        "true_intent": "cancel_order",
+        "predicted_intent": "change_order",
+        "n": 2
+      },
+      {
+        "true_intent": "change_order",
+        "predicted_intent": "place_order",
+        "n": 2
+      },
+      {
+        "true_intent": "create_account",
+        "predicted_intent": "delete_account",
+        "n": 2
+      },
+      {
+        "true_intent": "cancel_order",
+        "predicted_intent": "track_order",
+        "n": 1
+      },
+      {
+        "true_intent": "change_order",
+        "predicted_intent": "cancel_order",
+        "n": 1
+      },
+      {
+        "true_intent": "check_invoice",
+        "predicted_intent": "get_invoice",
+        "n": 1
+      }
+    ],
+    "low_confidence_share": [
+      {
+        "model": "baseline_tfidf_lr",
+        "share_low_conf": 0.0228,
+        "acc_when_low_conf": 0.7195
+      },
+      {
+        "model": "ensemble",
+        "share_low_conf": 0.0147,
+        "acc_when_low_conf": 0.8679
+      },
+      {
+        "model": "neural_fasttext",
+        "share_low_conf": 0.0061,
+        "acc_when_low_conf": 0.6364
+      }
+    ]
+  },
+  "runtime_seconds": 39.7
+}

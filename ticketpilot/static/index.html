@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketPilot</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --accent:#3b5bdb; --bg:#f7f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1040px; margin:0 auto; padding:32px 20px; display:grid; grid-template-columns: 1.3fr 1fr; gap:24px; }
+  h1 { grid-column:1/-1; margin:0; font-size:24px; } h1 span { color:var(--muted); font-weight:400; font-size:15px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 12px; }
+  textarea { width:100%; min-height:90px; padding:10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 14px; font:inherit; cursor:pointer; margin:8px 8px 0 0; }
+  button.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; }
+  .kv { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .kv b { display:block; font-size:12px; color:var(--muted); font-weight:500; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .critical { background:#fde8e8; color:#b42318; } .high { background:#fff1e0; color:#b54708; }
+  .normal { background:#e8eefc; color:#3b5bdb; } .low { background:#ecfdf3; color:#067647; }
+  .reply { white-space:pre-wrap; background:var(--bg); border-radius:8px; padding:12px; font-size:14px; }
+  ol { padding-left:18px; margin:0; } li { margin-bottom:8px; font-size:14px; }
+  small { color:var(--muted); }
+  @media (max-width:800px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>TicketPilot <span>AI triage for customer-support tickets</span></h1>
+  <section>
+    <h2>New ticket</h2>
+    <textarea id="text">I have a problem with my payment, I was charged twice!!</textarea>
+    <button onclick="send('/triage')">Triage only</button>
+    <button class="secondary" onclick="send('/tickets')">Submit ticket</button>
+    <label><input type="checkbox" id="force"> customer asked for a human</label>
+    <div id="out"></div>
+  </section>
+  <section>
+    <h2>Human review queue (earliest deadline first)</h2>
+    <ol id="queue"><small>Empty</small></ol>
+    <button class="secondary" onclick="takeNext()">Agent: take next ticket</button>
+    <p><small id="stats"></small></p>
+  </section>
+</main>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function send(path) {
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'},
+                               body: JSON.stringify({text: document.getElementById('text').value,
+                                                     force_human: document.getElementById('force').checked})});
+  const d = await r.json();
+  if (!r.ok) { document.getElementById('out').innerHTML = '<p>' + esc(JSON.stringify(d.detail)) + '</p>'; return; }
+  document.getElementById('out').innerHTML = `
+    <div class="grid">
+      <div class="kv"><b>Intent</b>${esc(d.intent)}</div>
+      <div class="kv"><b>Category</b>${esc(d.category)}</div>
+      <div class="kv"><b>Confidence</b>${(d.confidence*100).toFixed(1)}%</div>
+      <div class="kv"><b>Urgency</b><span class="pill ${esc(d.urgency)}">${esc(d.urgency)}</span> · ${d.sla_minutes} min SLA</div>
+      <div class="kv"><b>Router decision</b>${d.route === 'auto' ? 'auto-send reply' : 'human review'}${d.status ? ' · ' + esc(d.status) : ''}</div>
+      <div class="kv"><b>Latency</b>${d.latency_ms} ms ${d.cached ? '(cache hit)' : ''}</div>
+    </div>
+    <b>Drafted reply</b> <small>(${esc(d.draft.mode)})</small>
+    <div class="reply">${esc(d.draft.reply)}</div>
+    ${d.ticket_id ? `<p><b>Agent feedback</b> <small>(teaches the router live)</small><br>
+      <select id="fb">${d.top3.map(t => `<option>${esc(t.intent)}</option>`).join('')}<option>other…</option></select>
+      <button class="secondary" onclick="sendFeedback('${esc(d.ticket_id)}')">Confirm true intent</button>
+      <small id="fbout"></small></p>` : ''}`;
+  refresh();
+}
+async function sendFeedback(id) {
+  let intent = document.getElementById('fb').value;
+  if (intent === 'other…') intent = prompt('True intent (e.g. track_order)') || '';
+  const r = await fetch('/feedback', {method:'POST', headers:{'Content-Type':'application/json'},
+                                      body: JSON.stringify({ticket_id: id, correct_intent: intent})});
+  const d = await r.json();
+  document.getElementById('fbout').textContent = r.ok
+    ? `${d.model_was_correct ? 'model was right' : 'model was wrong'} · bucket ${d.confidence_bucket} now ${(d.estimated_auto_accuracy_now*100).toFixed(1)}% → ${d.bucket_decision_now}`
+    : JSON.stringify(d.detail);
+  refresh();
+}
+async function refresh() {
+  const q = await (await fetch('/queue')).json();
+  document.getElementById('queue').innerHTML = q.length ? q.map(t =>
+    `<li><span class="pill ${esc(t.urgency)}">${esc(t.urgency)}</span> ${esc(t.intent)}<br><small>due ${esc(t.deadline.slice(11,16))} · ${esc(t.text.slice(0,70))}</small></li>`).join('')
+    : '<small>Empty</small>';
+  const m = await (await fetch('/metrics')).json();
+  document.getElementById('stats').textContent =
+    `Tickets: ${m.predictions} · automated: ${(m.automation_rate*100).toFixed(0)}% · avg latency: ${m.avg_latency_ms} ms · drift: ${m.drift.status} (PSI ${m.drift.psi})`;
+}
+async function takeNext() {
+  const r = await fetch('/queue/next', {method:'POST'});
+  if (r.ok) { const t = await r.json(); alert(`Agent picked: [${t.urgency}] ${t.intent}\n${t.text}`); }
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+text,intent
+"hey i placed an order yesterday but i want to cancel it, how do i do that",cancel_order
+"pls cancel order 55821 i ordered by mistake",cancel_order
+"can i add one more item to the order i already placed",change_order
+"I ordered the wrong size, can I swap it before it ships?",change_order
+"I moved last week, need to update the delivery address on my order",change_shipping_address
+"wrong address on my shipment!! please fix",change_shipping_address
+"is there any fee if I cancel my subscription early?",check_cancellation_fee
+"how much do you charge for cancelling",check_cancellation_fee
+"where can i see my bill from last month",check_invoice
+"can you show me invoice #INV-2291",check_invoice
+"do you accept UPI or only cards?",check_payment_methods
+"what payment options do you have",check_payment_methods
+"what's your return and refund policy",check_refund_policy
+"how many days do I have to ask for my money back?",check_refund_policy
+"your delivery guy was rude and threw my parcel. not happy at all",complaint
+"I want to file a complaint about the service I got today",complaint
+"how do I reach customer support",contact_customer_service
+"what is your customer care phone number",contact_customer_service
+"I don't want a bot, connect me to a real person",contact_human_agent
+"can I speak to an agent please",contact_human_agent
+"I want to sign up and make a new account",create_account
+"how do i register on your site",create_account
+"please delete my account and all my data",delete_account
+"I want to close my account permanently",delete_account
+"what shipping options do you offer",delivery_options
+"do you have express delivery",delivery_options
+"how long does delivery take to Chennai",delivery_period
+"when will my stuff arrive if I order today",delivery_period
+"I need to change the email on my profile",edit_account
+"how can I update my phone number in my account",edit_account
+"send me the invoice for my last purchase",get_invoice
+"I need a GST invoice for order 7781",get_invoice
+"I want my money back for this broken product",get_refund
+"requesting a refund for order 3341, item never worked",get_refund
+"unsubscribe me from your marketing emails",newsletter_subscription
+"I want to sign up for your newsletter",newsletter_subscription
+"my card payment keeps failing at checkout",payment_issue
+"money got deducted but the order shows payment failed",payment_issue
+"I want to buy two of the blue jackets",place_order
+"how do I place an order on the app",place_order
+"forgot my password, can't log in",recover_password
+"reset password link not working",recover_password
+"I'm trying to create an account but the signup page keeps showing an error",registration_problems
+"never got the verification email when registering",registration_problems
+"just wanted to say the product quality is great, leaving a review",review
+"where can I leave feedback about my purchase",review
+"I want to save a new shipping address for future orders",set_up_shipping_address
+"how do I add a second delivery address",set_up_shipping_address
+"switch me from the basic plan to premium",switch_account
+"how do I change to my business account",switch_account
+"where is my order? it's been a week",track_order
+"can you track my package for me",track_order
+"has my refund been processed yet",track_refund
+"it's been 10 days, where is my refund??",track_refund

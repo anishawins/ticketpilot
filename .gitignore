@@ -1,0 +1,9 @@
+data/*.csv
+artifacts/*.db
+artifacts/live/
+data/README_dataset.md
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
